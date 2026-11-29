@@ -3364,8 +3364,8 @@ td {
                                     <th style="padding: 10px 12px;">BTC Spot</th>
                                     <th style="padding: 10px 12px;">CE Strike (Straddle +1.6x)</th>
                                     <th style="padding: 10px 12px;">PE Strike (Straddle -2.3x)</th>
-                                    <th style="padding: 10px 12px;">CE Exit</th>
-                                    <th style="padding: 10px 12px;">PE Exit</th>
+                                    <th style="padding: 10px 12px; text-align: center; color: #f8fafc; letter-spacing: 0.05em;">CE EXIT</th>
+                                    <th style="padding: 10px 12px; text-align: center; color: #f8fafc; letter-spacing: 0.05em;">PE EXIT</th>
                                     <th style="padding: 10px 12px; text-align: right;">Day PnL (USD)</th>
                                     <th style="padding: 10px 12px; text-align: right;">Day PnL (INR)</th>
                                     <th style="padding: 10px 12px; text-align: center;">Outcome</th>
@@ -6842,8 +6842,12 @@ td {
                             tr.style.borderBottom = '1px solid rgba(255, 255, 255, 0.05)';
                             tr.style.background = isWin ? 'rgba(16, 185, 129, 0.03)' : 'rgba(244, 63, 94, 0.03)';
                             
-                            const ceTag = t.call_sl_hit ? '<span style="color:#f43f5e;font-weight:700;">SL 100%</span>' : '<span style="color:#10b981;">OTM Expired</span>';
-                            const peTag = t.put_sl_hit ? '<span style="color:#f43f5e;font-weight:700;">SL 100%</span>' : '<span style="color:#10b981;">OTM Expired</span>';
+                            const ceTag = t.call_sl_hit 
+                                ? '<span style="color:#f43f5e;font-weight:700;letter-spacing:0.02em;">SL 100%</span>' 
+                                : '<span style="color:#10b981;font-weight:700;letter-spacing:0.02em;">OTM Expired</span>';
+                            const peTag = t.put_sl_hit 
+                                ? '<span style="color:#f43f5e;font-weight:700;letter-spacing:0.02em;">SL 100%</span>' 
+                                : '<span style="color:#10b981;font-weight:700;letter-spacing:0.02em;">OTM Expired</span>';
                             const outcomeBadge = isWin 
                                 ? `<span style="background:rgba(16,185,129,0.15);color:#10b981;padding:2px 8px;border-radius:12px;font-weight:700;font-size:0.72rem;">WIN</span>`
                                 : `<span style="background:rgba(244,63,94,0.15);color:#f43f5e;padding:2px 8px;border-radius:12px;font-weight:700;font-size:0.72rem;">LOSS</span>`;
@@ -6853,8 +6857,8 @@ td {
                                 <td style="padding: 9px 12px; color:#cbd5e1;">$${t.btc_price ? t.btc_price.toLocaleString() : '-'}</td>
                                 <td style="padding: 9px 12px; color:#93c5fd;">$${t.call_strike ? t.call_strike.toLocaleString() : '-'} <span style="font-size:0.7rem;color:#64748b;">($${t.call_entry})</span></td>
                                 <td style="padding: 9px 12px; color:#fca5a5;">$${t.put_strike ? t.put_strike.toLocaleString() : '-'} <span style="font-size:0.7rem;color:#64748b;">($${t.put_entry})</span></td>
-                                <td style="padding: 9px 12px;">${ceTag}</td>
-                                <td style="padding: 9px 12px;">${peTag}</td>
+                                <td style="padding: 9px 12px; text-align:center;">${ceTag}</td>
+                                <td style="padding: 9px 12px; text-align:center;">${peTag}</td>
                                 <td style="padding: 9px 12px; text-align:right; font-weight:700; color:${isWin ? '#10b981' : '#f43f5e'};">${isWin ? '+' : ''}$${t.total_pnl_usd.toFixed(2)}</td>
                                 <td style="padding: 9px 12px; text-align:right; font-weight:600; color:${isWin ? '#cbd5e1' : '#fca5a5'};">${isWin ? '+' : ''}₹${Math.round(t.total_pnl_inr).toLocaleString('en-IN')}</td>
                                 <td style="padding: 9px 12px; text-align:center;">${outcomeBadge}</td>
@@ -8092,8 +8096,8 @@ setInterval(fetchApiCredentials, 30000);
                         <th>PE Symbol</th>
                         <th>CE Entry $</th>
                         <th>PE Entry $</th>
-                        <th style="color:#f8fafc;letter-spacing:0.05em;">CE EXIT</th>
-                        <th style="color:#f8fafc;letter-spacing:0.05em;">PE EXIT</th>
+                        <th style="color:#f8fafc;letter-spacing:0.05em;text-align:center;">CE EXIT</th>
+                        <th style="color:#f8fafc;letter-spacing:0.05em;text-align:center;">PE EXIT</th>
                         <th>PnL INR</th>
                         <th>PnL USD</th>
                         <th>Peak ₹</th>
@@ -8285,8 +8289,8 @@ setInterval(fetchApiCredentials, 30000);
                     <td style="font-size:0.72rem;max-width:140px;overflow:hidden;text-overflow:ellipsis;" title="${t.put_symbol||''}">${(t.put_symbol||'—').slice(-18)}</td>
                     <td>$ ${(t.call_entry||0).toFixed(2)}</td>
                     <td>$ ${(t.put_entry||0).toFixed(2)}</td>
-                    <td>${ceTag}</td>
-                    <td>${peTag}</td>
+                    <td style="text-align:center;">${ceTag}</td>
+                    <td style="text-align:center;">${peTag}</td>
                     <td class="${pnlInrCls}">₹ ${pnlInr.toFixed(0)}</td>
                     <td class="${pnlUsdCls}">$ ${pnlUsd.toFixed(2)}</td>
                     <td style="color:#f59e0b;">₹ ${(t.peak_pnl_inr||0).toFixed(0)}</td>

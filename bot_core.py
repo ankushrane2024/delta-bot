@@ -1227,9 +1227,11 @@ class DeltaOptionsBot:
             tp_on = cfg.get(f'{leg}_tp_on', False)
 
             if mode == 'PAPER':
+                eff_prem = round(prem * 0.95, 2)  # 5% default slippage on sell entry
                 pos[leg] = {
                     'symbol': symbol, 'strike': strike, 'side': f'SELL {leg.upper()}',
-                    'entry_price': prem, 'current_price': prem,
+                    'raw_entry': prem,
+                    'entry_price': eff_prem, 'current_price': prem,
                     'size': size, 'pnl': 0.0,
                     'sl': round(prem * sl_mult, 2),
                     'sl_on': sl_on,
@@ -1237,7 +1239,7 @@ class DeltaOptionsBot:
                     'tp_on': tp_on,
                     'reentry_count': count
                 }
-                self.log(mode, f"🎯 RE-ENTERED {symbol} @ ${prem:.2f} (SL: ${prem*sl_mult:.2f}) x{size} lots", "success")
+                self.log(mode, f"🎯 RE-ENTERED {symbol} @ raw ${prem:.2f} → effective ${eff_prem:.2f} (5% slippage, SL: ${prem*sl_mult:.2f}) x{size} lots", "success")
             elif mode == 'LIVE':
                 client = s['client']
                 client.set_margin_mode(product_id, 'isolated')

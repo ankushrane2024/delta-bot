@@ -345,7 +345,7 @@ class ForwardTrader:
         """Calculate current total (realized + unrealized) PnL in USD including 5% exit slippage."""
         pos = self.bot.state[self.mode]['positions']
         unrealized = 0.0
-        slip_exit_mult = 1.0 + (DEFAULT_SLIPPAGE_PCT / 100.0)
+        slip_exit_mult = 1.0 + (self.slippage_pct / 100.0)
         for leg in ['call', 'put']:
             if pos.get(leg):
                 p = pos[leg]
@@ -732,8 +732,8 @@ class ForwardTrader:
             'lock_active':      self.lock_trail.lock_active,
             'lock_floor_inr':   self.lock_trail.locked_inr,
             'peak_pnl_inr':     self.lock_trail.peak_inr,
-            'call_symbol':      self.call_sym,
-            'put_symbol':       self.put_sym,
+            'call_symbol':      (pos.get('call') or {}).get('symbol') or self.call_sym,
+            'put_symbol':       (pos.get('put') or {}).get('symbol') or self.put_sym,
             'call_raw_entry':   getattr(self, 'call_raw_entry', self.call_entry),
             'put_raw_entry':    getattr(self, 'put_raw_entry', self.put_entry),
             'call_sl_hits':     self.call_sl_hits,
